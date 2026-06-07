@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nawaf Alqurashi – Portfolio</title>
+<style>
+  :root{
+    --bg:#faf6ee; --surface:#fffdf8; --surface2:#f3ecdf; --border:#ebe2d2;
+    --text:#3a342b; --muted:#8a8170; --accent:#b07d48; --accent-soft:#f3e7d6;
+    --accent2:#6f8f6a; --accent2-soft:#e6efe2; --gh:#12352a;
+    --radius:18px; --max:1080px; --shadow:0 8px 30px rgba(120,98,60,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);line-height:1.7;
+    background:radial-gradient(1100px 520px at 75% -8%, #f5e9d6 0%, transparent 55%),
+               radial-gradient(900px 480px at 0% 0%, #ece4d3 0%, transparent 45%), var(--bg)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  section{padding:86px 0}
+  h2{font-size:30px;font-weight:700;margin-bottom:6px}
+  h2 b{color:var(--accent)}
+  .sub{color:var(--muted);margin-bottom:38px}
+  .sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:34px;flex-wrap:wrap}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#c2683f}
+  .eyebrow .dash{width:26px;height:2px;background:#c2683f;display:inline-block}
+  .sright{font-size:14px;color:var(--muted)}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;font-size:18px}.logo b{color:var(--accent)}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{color:var(--muted);font-size:14px;font-weight:500;transition:.2s}
+  .nav-links a:hover{color:var(--accent)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  .hero{padding:120px 0 96px;text-align:center}
+  .pill{display:inline-block;font-size:13px;color:var(--accent);border:1px solid var(--accent-soft);padding:7px 16px;border-radius:999px;margin-bottom:24px;background:var(--accent-soft);font-weight:600}
+  .hero h1{font-size:56px;font-weight:800;line-height:1.12;letter-spacing:-1.5px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{max-width:660px;margin:22px auto 0;color:var(--muted);font-size:18px}
+  .cta{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+  .btn{padding:13px 26px;border-radius:12px;font-weight:600;font-size:15px;transition:.2s;border:1px solid var(--border);background:var(--surface)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 20px rgba(176,125,72,.32)}
+  .btn.primary:hover{filter:brightness(1.07);transform:translateY(-2px)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  .about-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:780px}
+  .about-grid p{color:var(--muted)}
+  .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .skill{background:var(--surface);border:1px solid var(--border);padding:9px 16px;border-radius:999px;font-size:14px;box-shadow:var(--shadow)}
+  .skill b{color:var(--accent2)}
+
+  /* featured projects */
+  .plist{display:flex;flex-direction:column;gap:28px}
+  .proj{display:grid;grid-template-columns:0.92fr 1fr;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .proj.media-right{grid-template-columns:1fr 0.82fr}
+  .proj.solo{grid-template-columns:1fr}
+  @media(max-width:800px){.proj,.proj.media-right{grid-template-columns:1fr}}
+  .proj .media{background:var(--surface2);display:flex;align-items:stretch;border-right:1px solid var(--border)}
+  .proj.media-right .media{border-right:none;border-left:1px solid var(--border);order:2}
+  .proj .media img{width:100%;height:100%;object-fit:cover;display:block}
+  .proj .media.contain{padding:26px;align-items:center;justify-content:center}
+  .proj .media.contain img{height:auto;border-radius:10px}
+  .proj .ph{width:100%;min-height:280px;display:flex;align-items:center;justify-content:center;color:#9aa3ba;font-size:13px;background:repeating-linear-gradient(45deg,#f1ece1,#f1ece1 12px,#e8e0d0 12px,#e8e0d0 24px)}
+  /* inline Future Star poster panel */
+  .proj .media.fsp{display:flex;flex-direction:column;color:#fff;position:relative;background-color:#0a5f46;
+    background-image:
+      linear-gradient(180deg, rgba(7,52,38,.28), rgba(5,42,31,.82)),
+      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20720'%3E%3Cg%20fill='none'%20stroke='%23ffffff'%20stroke-opacity='0.18'%20stroke-width='3'%3E%3Crect%20x='16'%20y='16'%20width='368'%20height='688'/%3E%3Cline%20x1='16'%20y1='360'%20x2='384'%20y2='360'/%3E%3Ccircle%20cx='200'%20cy='360'%20r='74'/%3E%3Ccircle%20cx='200'%20cy='360'%20r='4'%20fill='%23ffffff'%20fill-opacity='0.18'%20stroke='none'/%3E%3Crect%20x='118'%20y='16'%20width='164'%20height='92'/%3E%3Crect%20x='118'%20y='612'%20width='164'%20height='92'/%3E%3Crect%20x='162'%20y='16'%20width='76'%20height='38'/%3E%3Crect%20x='162'%20y='666'%20width='76'%20height='38'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:cover,100% 100%,auto;background-position:center;background-repeat:no-repeat,no-repeat,repeat}
+  .fsp-head{background:linear-gradient(180deg, rgba(5,42,31,.62), rgba(8,60,43,.30))}
+  .fsp-head{text-align:center;padding:24px 16px 18px;background:repeating-linear-gradient(90deg,#0c6b4f 0 42px,#0a5f46 42px 84px)}
+  .fsp-star{font-size:26px;line-height:1}
+  .fsp-title{font-size:27px;font-weight:800;letter-spacing:1px;margin-top:2px}
+  .fsp-tag{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:#cdeadf;margin-top:2px}
+  .fsp-v{display:inline-block;margin-top:11px;background:#d8a531;color:#3a2c08;font-size:11px;font-weight:700;padding:4px 13px;border-radius:999px}
+  .fsp-body{padding:18px;display:flex;flex-direction:column;gap:15px;flex:1}
+  .fsp-h{font-size:11.5px;font-weight:700;color:#ffe2a3;margin-bottom:8px;letter-spacing:.5px}
+  .fsp-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .fsp-chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:11px;padding:4px 9px;border-radius:7px}
+  .fsp-steps{display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:#eaf6f0}
+  .fsp-steps div{display:flex;gap:9px;align-items:center}
+  .fsp-steps b{background:#d8a531;color:#3a2c08;width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:none;font-weight:800}
+  .fsp-imp{font-size:12px;color:#d9efe6;background:rgba(255,255,255,.1);border-radius:8px;padding:10px 12px}
+  .fsp-foot{background:#063b2b;text-align:center;font-size:11.5px;padding:12px;color:#bfe3d6;position:relative;z-index:1}
+  .fsp-head,.fsp-body{position:relative;z-index:1}
+  .proj .media.fsp::before,.proj .media.fsp::after{content:"";position:absolute;width:170px;height:170px;pointer-events:none;z-index:0;opacity:.55;
+    background-image:radial-gradient(rgba(255,255,255,.6) 1.2px, transparent 1.7px);background-size:11px 11px}
+  .proj .media.fsp::before{top:6px;right:6px;-webkit-mask-image:radial-gradient(circle at 100% 0, #000, transparent 68%);mask-image:radial-gradient(circle at 100% 0, #000, transparent 68%)}
+  .proj .media.fsp::after{bottom:46px;left:6px;-webkit-mask-image:radial-gradient(circle at 0 100%, #000, transparent 68%);mask-image:radial-gradient(circle at 0 100%, #000, transparent 68%)}
+  .body2{padding:28px 30px}
+  .pbadge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+  .pbadge .s{color:var(--gold,#d8a531)}
+  .proj h3{font-size:26px;margin-bottom:4px;line-height:1.15}
+  .proj .it{font-style:italic;color:var(--muted);font-size:15px;margin-bottom:14px}
+  .proj .pdesc{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+  .fpill{display:flex;align-items:center;gap:11px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:8px;background:var(--surface)}
+  .fpill .fi{font-size:16px;flex:none}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .tag2{font-size:12px;padding:5px 13px;border-radius:999px;font-weight:600;background:var(--surface2);color:var(--muted)}
+  .tag2.a{background:var(--accent-soft);color:var(--accent)}
+  .tag2.b{background:var(--accent2-soft);color:var(--accent2)}
+  .gh{display:inline-flex;align-items:center;gap:8px;background:var(--gh);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s}
+  .gh:hover{filter:brightness(1.15)}
+  .gh.ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}
+  .gh.ghost:hover{border-color:var(--accent);filter:none}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+  .pmeta{font-size:12.5px;color:var(--muted);margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+  .pmeta b{color:var(--text)}
+
+  /* dashboards (rich cards) */
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{padding:7px 16px;border:1px solid var(--border);background:var(--surface);border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:.2s}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .tab:not(.active):hover{color:var(--accent);border-color:var(--accent)}
+  .pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:34px}
+  .pcard .frame{border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--surface2)}
+  .pcard .frame img{width:100%;display:block;background:var(--surface2)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:7px;text-transform:uppercase;margin:18px 0 12px}
+  .pcard h3{font-size:24px;margin-bottom:4px}
+  .pcard .desc{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  @media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{border:1px solid var(--border);border-radius:12px;padding:13px 10px;text-align:center;background:var(--surface)}
+  .kpi b{display:block;font-size:21px;font-weight:800;line-height:1.2}
+  .kpi.c1 b{color:var(--accent2)}.kpi.c2 b{color:var(--accent)}.kpi.c3 b{color:#8a8170}.kpi.c4 b{color:var(--accent2)}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{font-size:12.5px;background:var(--surface2);padding:6px 13px;border-radius:8px;color:var(--text);font-weight:500}
+  .ibox{background:var(--accent-soft);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+  .ibox .h{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--accent);text-transform:uppercase;margin-bottom:13px}
+  .ibox ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .ibox li{position:relative;padding-left:26px;font-size:14.5px;color:var(--text)}
+  .ibox li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .pcard .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);margin-top:18px;padding-top:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .pcard .foot a{border:1px solid var(--border);padding:8px 16px;border-radius:999px;font-weight:600;color:var(--accent);transition:.2s}
+  .pcard .foot a:hover{border-color:var(--accent)}
+  .ph{aspect-ratio:16/9}
+
+  .timeline{border-left:2px solid var(--border);padding-left:28px;max-width:780px;display:flex;flex-direction:column;gap:30px}
+  .tl-item{position:relative}
+  .tl-item::before{content:"";position:absolute;left:-35px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .tl-item .when{font-size:13px;color:var(--accent2);font-weight:600}
+  .tl-item h3{font-size:18px;margin:4px 0}
+  .tl-item .org{color:var(--muted);font-size:14px;margin-bottom:6px}
+  .tl-item p{color:var(--muted);font-size:14.5px}
+  .tl-item ul{list-style:none;margin-top:9px;display:flex;flex-direction:column;gap:7px}
+  .tl-item li{position:relative;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.6}
+  .tl-item li::before{content:"›";position:absolute;left:2px;top:-1px;color:var(--accent);font-weight:800;font-size:15px}
+
+  .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .cert{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .cert:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(120,98,60,.16)}
+  .cert .cimg{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface2);display:block;border-bottom:1px solid var(--border)}
+  .cert .cph{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#9aa3ba;font-size:12px;text-align:center;padding:10px;border-bottom:1px solid var(--border);background:repeating-linear-gradient(45deg,#f1ece1,#f1ece1 12px,#e8e0d0 12px,#e8e0d0 24px)}
+  .cert .cbody{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+  .cpill{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:11px;background:var(--accent2-soft);color:var(--accent2)}
+  .cpill.a{background:var(--accent-soft);color:var(--accent)}
+  .cert h3{font-size:16px;line-height:1.3}
+  .cert p{color:var(--muted);font-size:13px;margin-top:6px}
+  .cert a{margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:600;color:var(--accent)}
+  .cert a:hover{text-decoration:underline}
+
+  .contact{text-align:center}
+  .contact .links{display:flex;gap:18px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  .contact .links a{background:var(--surface);border:1px solid var(--border);padding:13px 24px;border-radius:12px;font-weight:600;transition:.2s;box-shadow:var(--shadow)}
+  .contact .links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:34px 0;border-top:1px solid var(--border)}
+  .note{color:#aab0c2;font-size:12px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav>
+  <div class="logo">Nawaf <b>Alqurashi</b></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#dashboards">Dashboards</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill">Data Analyst</span>
+    <h1>Hi, I'm <em>Nawaf</em> Alqurashi.</h1>
+    <p>Data Analyst certified in CompTIA Data+ and Microsoft Power BI Data Analyst Associate, with expertise in Power BI, SQL, Python, and Excel. Passionate about turning data into actionable insights and business value.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View My Work</a>
+      <a class="btn ghost" href="NAWAF_ALQURASHI.pdf" download>⬇ Download CV</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about-grid">
+      <p>Certified Data Analyst with credentials in <b>CompTIA Data+</b> and <b>Microsoft Power BI Data Analyst Associate</b>. Experienced in data analytics, business intelligence, dashboard development, KPI monitoring, and reporting automation. Proficient in Power BI, SQL, and Excel, with a proven ability to deliver actionable insights that support operational and business decisions.</p>
+      <p>Holds a Bachelor's degree in <b>Management Information Systems</b> from King Abdulaziz University and completed the <b>Data Science &amp; AI Bootcamp</b> at Saudi Digital Academy. Passionate about leveraging data to drive business value and continuous improvement.</p>
+    </div>
+    <div class="skills">
+      <span class="skill"><b>Data Science</b></span>
+      <span class="skill"><b>Data Analyst</b></span>
+      <span class="skill"><b>Project Management</b></span>
+      <span class="skill"><b>Data Monitoring</b></span>
+      <span class="skill"><b>Model the Data</b></span>
+      <span class="skill"><b>Prepare the Data</b></span>
+      <span class="skill"><b>Visualize &amp; Analyze the Data</b></span>
+      <span class="skill"><b>Manage &amp; Secure Power BI</b></span>
+      <span class="skill"><b>Data Quality Characteristics</b></span>
+      <span class="skill"><b>Data Access &amp; Governance Policies</b></span>
+      <span class="skill"><b>Dashboards</b></span>
+      <span class="skill"><b>Power BI</b></span>
+      <span class="skill"><b>DAX</b></span>
+      <span class="skill"><b>SQL</b></span>
+      <span class="skill"><b>Excel</b></span>
+      <span class="skill"><b>Python</b></span>
+      <span class="skill"><b>pandas</b></span>
+      <span class="skill"><b>polars</b></span>
+      <span class="skill"><b>Git &amp; GitHub</b></span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Featured Projects</h2>
+    <p class="sub">Data science, AI, and machine-learning projects solving real-world problems.</p>
+
+    <div class="plist">
+
+      <!-- Future Star -->
+      <div class="proj">
+        <div class="media fsp">
+          <div class="fsp-head">
+            <div class="fsp-star">⭐</div>
+            <div class="fsp-title">FUTURE STAR</div>
+            <div class="fsp-tag">Football Talent Prediction</div>
+            <div class="fsp-v">Vision 2030</div>
+          </div>
+          <div class="fsp-body">
+            <div>
+              <div class="fsp-h">⚙ CORE CONCEPT</div>
+              <div class="fsp-chips"><span>xG / xA</span><span>per-90 stats</span><span>progressive passes</span><span>defensive actions</span><span>position-fair</span></div>
+            </div>
+            <div>
+              <div class="fsp-h">🧠 METHODOLOGY</div>
+              <div class="fsp-steps">
+                <div><b>1</b> Data cleaning &amp; preparation</div>
+                <div><b>2</b> Feature engineering</div>
+                <div><b>3</b> XGBoost + SMOTE + OneHot</div>
+                <div><b>4</b> Evaluation &amp; interpretability</div>
+                <div><b>5</b> FastAPI · Docker · Cloud Run</div>
+              </div>
+            </div>
+            <div>
+              <div class="fsp-h">🎯 IMPACT</div>
+              <div class="fsp-imp">Objective scouting · less human bias · supports youth development aligned with Vision 2030.</div>
+            </div>
+          </div>
+          <div class="fsp-foot">⚽ Spotting tomorrow's stars, today</div>
+        </div>
+        <div class="body2">
+          <div class="pbadge"><span class="s">★</span> Bootcamp Project · SDA × Le Wagon</div>
+          <h3>Future Star</h3>
+          <div class="it">Football Talent Prediction — Vision 2030</div>
+          <p class="pdesc">An end-to-end machine-learning system that predicts whether a young footballer has the potential to become a Future Star — helping Saudi academies scout objectively from match statistics.</p>
+          <div class="fpill"><span class="fi">🎯</span> Future Star probability score from per-90 match stats</div>
+          <div class="fpill"><span class="fi">📊</span> Advanced metrics: xG, xA, progressive passes, defensive actions</div>
+          <div class="fpill"><span class="fi">⚖️</span> Position-fair comparison (GK · DF · MF · FW)</div>
+          <div class="fpill"><span class="fi">🤖</span> XGBoost classifier with SMOTE &amp; OneHot Encoding</div>
+          <div class="fpill"><span class="fi">🚀</span> FastAPI service, Dockerized on Google Cloud Run</div>
+          <div class="tags"><span class="tag2 a">Python</span><span class="tag2 b">XGBoost</span><span class="tag2">FastAPI</span><span class="tag2 a">Docker</span><span class="tag2 b">Cloud Run</span></div>
+          <div class="actions">
+            <a class="gh" href="https://github.com/iNx998/Future_Stars" target="_blank" rel="noopener">★ View on GitHub</a>
+            <a class="gh ghost" href="future_star_poster.html" target="_blank" rel="noopener">View Poster</a>
+          </div>
+          <div class="pmeta">Saudi Digital Academy × Le Wagon · Riyadh · aligned with Vision 2030</div>
+        </div>
+      </div>
+
+      <!-- pandas vs polars -->
+      <div class="proj solo">
+        <div class="body2">
+          <div class="pbadge"><span class="s">★</span> GitHub Project</div>
+          <h3>Amazon Analysis: Pandas vs Polars</h3>
+          <p class="pdesc">A comprehensive comparison of pandas and polars on a real-world Amazon dataset — exploring performance, syntax, and data-wrangling capabilities, scaled to 5 million rows for a fair test.</p>
+          <div class="fpill"><span class="fi">🧹</span> Cleans messy text columns into proper numeric features</div>
+          <div class="fpill"><span class="fi">⚙️</span> Fair benchmark on 5M rows across 5 operations</div>
+          <div class="fpill"><span class="fi">📈</span> polars runs 3–10× faster on sort &amp; group-by</div>
+          <div class="tags"><span class="tag2 a">Python</span><span class="tag2 b">Pandas</span><span class="tag2">Polars</span><span class="tag2 a">EDA</span><span class="tag2 b">Benchmarking</span></div>
+          <div class="actions">
+            <a class="gh" href="https://github.com/iNx998/amazon-pandas-vs-polars" target="_blank" rel="noopener">★ View on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="dashboards">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="eyebrow"><span class="dash"></span>BI Dashboards</span>
+      <span class="sright">Built with Power BI</span>
+    </div>
+
+    <!-- Flights -->
+    <div class="pcard">
+      <div class="tabs">
+        <button class="tab active" data-t="ov">Page 1 — Overview</button>
+        <button class="tab" data-t="ai">Page 2 — Airlines Detail</button>
+      </div>
+      <div class="frame">
+        <div class="pane" data-p="ov"><img src="assets/flights_overview.png" alt="Flights overview page" onerror="this.outerHTML='&lt;div class=ph&gt;assets/flights_overview.png&lt;/div&gt;'"></div>
+        <div class="pane" data-p="ai" style="display:none"><img src="assets/flights_airlines.png" alt="Airlines detail page" onerror="this.outerHTML='&lt;div class=ph&gt;assets/flights_airlines.png&lt;/div&gt;'"></div>
+      </div>
+      <div class="badge">✈ Power BI · 2 Pages</div>
+      <h3>King Khalid Airport — Flight Analysis</h3>
+      <p class="desc">Flight Operations &amp; Airline Performance · Oct 2024 – Sep 2025</p>
+      <div class="kpis">
+        <div class="kpi c1"><b>150.5K</b><span>Total Flights</span></div>
+        <div class="kpi c2"><b>128</b><span>Destinations</span></div>
+        <div class="kpi c3"><b>68</b><span>Airlines</span></div>
+        <div class="kpi c4"><b>50.7%</b><span>Departures</span></div>
+      </div>
+      <div class="chips"><span class="chip">📈 Monthly Trend</span><span class="chip">⏰ Peak Hours</span><span class="chip">🌍 Global Map</span><span class="chip">🏆 Top Airlines</span><span class="chip">📊 Market Share</span></div>
+      <div class="ibox">
+        <div class="h">Key Insights</div>
+        <ul>
+          <li><b>Saudia</b> leads with <b>46.29%</b> market share — the top 3 carriers handle most of all flights.</li>
+          <li>Peak hours are <b>18:00 – 22:00</b> (evening rush).</li>
+          <li><b>August</b> had the highest monthly flight volume.</li>
+          <li>Arrivals and departures are nearly evenly split (<b>49% / 51%</b>).</li>
+          <li><b>Jeddah</b> is the top route; only <b>0.07%</b> of flights were cancelled.</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag2 a">Power BI</span><span class="tag2 b">Power Query</span><span class="tag2">Pivot Tables</span><span class="tag2 a">Aviation</span></div>
+      <div class="foot"><span>📂 Source: Kaggle</span><a href="https://www.kaggle.com/datasets/mohammedalsubaie/king-khalid-international-airport-flights-dataset" target="_blank" rel="noopener">Dataset →</a></div>
+    </div>
+
+    <!-- Work Injuries -->
+    <div class="pcard">
+      <div class="tabs">
+        <button class="tab active" data-t="ov">Page 1 — Overview</button>
+        <button class="tab" data-t="dt">Page 2 — Details</button>
+      </div>
+      <div class="frame">
+        <div class="pane" data-p="ov"><img src="assets/injuries_overview.png" alt="Injuries overview page" onerror="this.outerHTML='&lt;div class=ph&gt;assets/injuries_overview.png&lt;/div&gt;'"></div>
+        <div class="pane" data-p="dt" style="display:none"><img src="assets/injuries_detail.png" alt="Injuries detail page" onerror="this.outerHTML='&lt;div class=ph&gt;assets/injuries_detail.png&lt;/div&gt;'"></div>
+      </div>
+      <div class="badge">🦺 Power BI · 2 Pages</div>
+      <h3>Workplace Injuries — Saudi Arabia (Q4 2025)</h3>
+      <p class="desc">Occupational Health &amp; Safety Analysis · Ministry of HR · Q4 2025</p>
+      <div class="kpis">
+        <div class="kpi c1"><b>9,947</b><span>Total Injuries</span></div>
+        <div class="kpi c2"><b>86</b><span>Fatalities</span></div>
+        <div class="kpi c3"><b>393</b><span>Recovery w/ Disability</span></div>
+        <div class="kpi c4"><b>99%</b><span>Private Sector</span></div>
+      </div>
+      <div class="chips"><span class="chip">👥 By Gender</span><span class="chip">🎂 By Age</span><span class="chip">🌐 By Nationality</span><span class="chip">👷 By Occupation</span><span class="chip">⚠ Injury Cause</span></div>
+      <div class="ibox">
+        <div class="h">Key Insights</div>
+        <ul>
+          <li><b>9,947</b> injuries in Q4 — including <b>86 fatalities</b>, and <b>99%</b> in the private sector.</li>
+          <li>Top causes: <b>mechanical forces 50.9%</b> and <b>falls 31.7%</b>.</li>
+          <li><b>Construction</b> is the most affected sector (3,101), then manufacturing (2,277).</li>
+          <li><b>91%</b> of injured workers are non-Saudi and <b>95%</b> are male.</li>
+          <li>Injuries concentrate in ages <b>25–39</b>; Eastern Region office reports the most.</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag2 a">Power BI</span><span class="tag2 b">Power Query</span><span class="tag2">HSE</span><span class="tag2 a">Arabic</span></div>
+      <div class="foot"><span>📂 Source: Saudi Open Data Portal</span><a href="https://open.data.gov.sa/ar/datasets/view/ba0fa471-bff1-4467-927b-0076e3a69a74/resources" target="_blank" rel="noopener">Dataset →</a></div>
+    </div>
+
+    <!-- PMO -->
+    <div class="pcard">
+      <div class="frame">
+        <img src="assets/pmo_dashboard.png" alt="PMO Analytics dashboard" onerror="this.outerHTML='&lt;div class=ph&gt;assets/pmo_dashboard.png&lt;/div&gt;'">
+      </div>
+      <div class="badge">📊 Power BI · Portfolio</div>
+      <h3>PMO Analytics — Privatization Portfolio</h3>
+      <p class="desc">Budget, Schedule &amp; Risk across 174 projects · Q1 2026 · sample-enriched data</p>
+      <div class="kpis">
+        <div class="kpi c1"><b>SAR 2.43B</b><span>Planned</span></div>
+        <div class="kpi c2"><b>174</b><span>Projects</span></div>
+        <div class="kpi c3"><b>17</b><span>Sectors</span></div>
+        <div class="kpi c4"><b>48.3%</b><span>Utilization</span></div>
+      </div>
+      <div class="chips"><span class="chip">🎯 KPIs</span><span class="chip">⏳ Completion Gauge</span><span class="chip">📌 Status Mix</span><span class="chip">🏗 By Sector</span><span class="chip">⚠ Risk</span></div>
+      <div class="ibox">
+        <div class="h">Key Insights</div>
+        <ul>
+          <li>SAR <b>2.43B</b> planned, <b>48%</b> spent — only 3.4% of projects over budget.</li>
+          <li><b>Environment &amp; Water</b> dominates ~45% of the portfolio.</li>
+          <li><b>119 projects (68%)</b> carry medium-or-high risk; 26% high risk.</li>
+          <li>Average completion <b>46.5%</b> — 88 On Track, 47 Delayed, 24 At Risk.</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag2 a">Power BI</span><span class="tag2 b">DAX</span><span class="tag2">PMO</span></div>
+      <div class="foot"><span>📂 Source: Saudi Open Data Portal (NCP)</span><a href="https://github.com/iNx998/pmo-analytics-dashboard" target="_blank" rel="noopener">GitHub →</a></div>
+    </div>
+
+    <!-- Riyadh Hotels -->
+    <div class="pcard">
+      <div class="frame">
+        <img src="assets/riyadh_dashboard.png" alt="Riyadh Hotels dashboard" onerror="this.outerHTML='&lt;div class=ph&gt;assets/riyadh_dashboard.png&lt;/div&gt;'">
+      </div>
+      <div class="badge">🏨 Power BI · Python</div>
+      <h3>Riyadh Hotels — Pricing &amp; Value</h3>
+      <p class="desc">Hotel Pricing &amp; Booking-Channel Analysis · Dec 2024 – Feb 2025</p>
+      <div class="kpis">
+        <div class="kpi c1"><b>55</b><span>Hotels</span></div>
+        <div class="kpi c2"><b>1,275</b><span>Avg Price (SAR)</span></div>
+        <div class="kpi c3"><b>4.23</b><span>Avg Rating</span></div>
+        <div class="kpi c4"><b>18</b><span>Sources</span></div>
+      </div>
+      <div class="chips"><span class="chip">📈 Price Trend</span><span class="chip">🆚 OTA vs Direct</span><span class="chip">🗺 Map</span><span class="chip">🏅 Top Hotels</span><span class="chip">🏷 Price Tiers</span></div>
+      <div class="ibox">
+        <div class="h">Key Insights</div>
+        <ul>
+          <li>The same hotel varies up to <b>93%</b> by booking source.</li>
+          <li>Direct/brand sites cost <b>~2.1×</b> the OTAs (1,886 vs 712 SAR).</li>
+          <li>Prices climbed <b>+107%</b> from December to February.</li>
+          <li>Price–rating correlation is weak (<b>0.31</b>) — pricier ≠ better.</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag2 a">Power BI</span><span class="tag2 b">Python</span><span class="tag2">pandas</span><span class="tag2 a">DAX</span></div>
+      <div class="foot"><span>📂 Source: Kaggle</span><a href="https://github.com/iNx998/riyadh-hotels-analytics" target="_blank" rel="noopener">GitHub →</a></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience &amp; Education</h2>
+    <p class="sub">My professional journey.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="when">Apr 2026 — Jun 2026 · Seasonal</div>
+        <h3>Data Analyst — Team Supervisor &amp; Technical Lead</h3>
+        <div class="org">Sela · صلة · Hajj Season</div>
+        <ul>
+          <li>Supervised daily data analysis operations during the Hajj season, ensuring accurate and timely reporting of operational activities.</li>
+          <li>Developed and maintained Power BI dashboards to monitor pilgrim allocation, transportation progress, accommodation occupancy, and key Hajj performance indicators.</li>
+          <li>Monitored data quality and validated reports from multiple Hajj service providers to ensure accuracy and consistency.</li>
+          <li>Analyzed operational data and generated daily reports to support decision-making throughout the season.</li>
+          <li>Coordinated with Hajj service providers and internal stakeholders to collect, validate, and interpret operational data.</li>
+          <li>Guided team members in resolving data issues and meeting critical reporting deadlines during peak operations.</li>
+          <li>Delivered actionable insights and performance reports to management, enabling real-time monitoring of pilgrim services.</li>
+          <li>Managed high-volume datasets and ensured successful delivery of analytics under a fast-paced, high-pressure environment.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="when">Aug 2025 — Nov 2025</div>
+        <h3>Data Science &amp; AI Bootcamp</h3>
+        <div class="org">Saudi Digital Academy</div>
+        <p>Intensive 9-week (480-hour) program focused on Python, Machine Learning, Deep Learning, and model deployment. Built and deployed ML applications with Streamlit and APIs, with hands-on experience in Docker and Google Cloud Platform (GCP).</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">2019 — 2024</div>
+        <h3>Bachelor of Business Administration (BBA), Management Information Systems</h3>
+        <div class="org">King AbdulAziz University</div>
+        <p>Focused on information systems, data management, and business analytics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <h2>Professional Certifications</h2>
+    <p class="sub">Industry-recognized credentials in data analytics and BI.</p>
+    <div class="certs">
+      <div class="cert">
+        <img class="cimg" src="assets/cert_comptia.png" alt="CompTIA Data+ certificate" onerror="this.outerHTML='&lt;div class=cph&gt;assets/cert_comptia.png&lt;/div&gt;'">
+        <div class="cbody">
+          <span class="cpill a">CompTIA</span>
+          <h3>CompTIA Data+ (DA0-002)</h3>
+          <p>Issued Feb 2026 · valid through Feb 2029</p>
+          <a href="http://verify.CompTIA.org" target="_blank" rel="noopener">Verify →</a>
+        </div>
+      </div>
+      <div class="cert">
+        <img class="cimg" src="assets/cert_pl300.png" alt="Microsoft PL-300 certificate" onerror="this.outerHTML='&lt;div class=cph&gt;assets/cert_pl300.png&lt;/div&gt;'">
+        <div class="cbody">
+          <span class="cpill">Microsoft</span>
+          <h3>Microsoft Certified: Power BI Data Analyst Associate (PL-300)</h3>
+          <p>Earned Nov 2025 · Credential ID 4D72EBAA91A8C7AB</p>
+        </div>
+      </div>
+      <div class="cert">
+        <img class="cimg" src="assets/cert_sda.png" alt="Data Science Bootcamp certificate" onerror="this.outerHTML='&lt;div class=cph&gt;assets/cert_sda.png&lt;/div&gt;'">
+        <div class="cbody">
+          <span class="cpill">Saudi Digital Academy</span>
+          <h3>Data Science &amp; AI Bootcamp</h3>
+          <p>Completed Nov 2025 · 480 hours</p>
+        </div>
+      </div>
+      <div class="cert">
+        <img class="cimg" src="assets/cert_powerbi.png" alt="Microsoft Power BI Data Analyst certificate" onerror="this.outerHTML='&lt;div class=cph&gt;assets/cert_powerbi.png&lt;/div&gt;'">
+        <div class="cbody">
+          <span class="cpill">Microsoft · Coursera</span>
+          <h3>Microsoft Power BI Data Analyst — Professional Certificate</h3>
+          <p>8 courses · Issued Nov 2025</p>
+          <a href="https://coursera.org/verify/professional-cert/LXJF6WROBHTN" target="_blank" rel="noopener">Verify →</a>
+        </div>
+      </div>
+      <div class="cert">
+        <img class="cimg" src="assets/cert_ibm.png" alt="IBM Data Analyst certificate" onerror="this.outerHTML='&lt;div class=cph&gt;assets/cert_ibm.png&lt;/div&gt;'">
+        <div class="cbody">
+          <span class="cpill a">IBM · Coursera</span>
+          <h3>IBM Data Analyst — Professional Certificate</h3>
+          <p>11 courses · Issued Apr 2025</p>
+        </div>
+      </div>
+      <div class="cert">
+        <img class="cimg" src="assets/cert_python.png" alt="Python for Data Science certificate" onerror="this.outerHTML='&lt;div class=cph&gt;assets/cert_python.png&lt;/div&gt;'">
+        <div class="cbody">
+          <span class="cpill a">IBM · Coursera</span>
+          <h3>Python for Data Science, AI &amp; Development</h3>
+          <p>Issued Jan 2025</p>
+          <a href="https://coursera.org/verify/79P4H149A2WF" target="_blank" rel="noopener">Verify →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Get In Touch</h2>
+    <p class="sub">Open to data analyst opportunities — let's talk.</p>
+    <div class="links">
+      <a href="mailto:alqurshinawaf@gmail.com">✉ Email</a>
+      <a href="https://www.linkedin.com/in/nawafqurashi" target="_blank" rel="noopener">in LinkedIn</a>
+      <a href="https://github.com/iNx998" target="_blank" rel="noopener">⌥ GitHub</a>
+      <a href="NAWAF_ALQURASHI.pdf" download>⬇ Download CV</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© <span id="yr"></span> Nawaf Alqurashi · Built with HTML &amp; CSS · Hosted on GitHub Pages</div></footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('.tab').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var board=btn.closest('.pcard');
+    board.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+    btn.classList.add('active');
+    board.querySelectorAll('.pane').forEach(function(p){
+      p.style.display = (p.dataset.p===btn.dataset.t) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Star — Poster</title>
+<style>
+  :root{
+    --pitch:#0c6b4f; --pitch-dark:#08543e; --gold:#d8a531; --gold-soft:#f6ecd4;
+    --cream:#f7f3e9; --card:#ffffff; --ink:#1f2a26; --muted:#5f6b65; --line:#e3ddcd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#d9d4c6;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);padding:24px}
+  .poster{width:840px;margin:0 auto;background:var(--cream);border-radius:18px;overflow:hidden;
+    box-shadow:0 18px 60px rgba(0,0,0,.22)}
+
+  /* header */
+  .head{position:relative;background:
+      repeating-linear-gradient(90deg,var(--pitch) 0 84px,var(--pitch-dark) 84px 168px);
+      color:#fff;padding:38px 44px 34px;text-align:center}
+  .head .star{font-size:40px;line-height:1}
+  .head h1{font-size:52px;font-weight:800;letter-spacing:1px;margin:6px 0 2px}
+  .head .tag{font-size:17px;color:#e9f5ef;font-weight:500;letter-spacing:3px;text-transform:uppercase}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;
+    font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:999px}
+  .badge.gold{background:var(--gold);border-color:var(--gold);color:#3a2c08}
+
+  .body{padding:30px 40px 14px}
+  .sec{margin-bottom:24px}
+  .sec h2{font-size:21px;color:var(--pitch);font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .sec h2 .ic{width:34px;height:34px;border-radius:9px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:18px}
+  .sec p{font-size:15px;color:var(--muted);line-height:1.7}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .metric{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 14px;font-size:14px;font-weight:600}
+  .metric .d{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+
+  .steps{display:flex;flex-direction:column;gap:12px}
+  .step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .step .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--pitch);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .step b{font-size:15px}
+  .step span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+
+  .tools{display:flex;flex-wrap:wrap;gap:9px}
+  .tool{background:var(--pitch);color:#fff;font-size:13px;font-weight:600;padding:8px 15px;border-radius:9px}
+  .tool.alt{background:var(--gold);color:#3a2c08}
+
+  .impact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .imp{background:var(--gold-soft);border:1px solid var(--line);border-radius:13px;padding:16px;text-align:center}
+  .imp .e{font-size:26px}
+  .imp p{font-size:13.5px;color:var(--ink);font-weight:600;margin-top:8px;line-height:1.5}
+
+  .foot{background:var(--pitch-dark);color:#dcefe6;text-align:center;padding:20px;font-size:14px;margin-top:18px}
+  .foot b{color:#fff}
+  .foot .git{display:inline-block;margin-top:8px;background:var(--gold);color:#3a2c08;font-weight:700;padding:8px 18px;border-radius:999px;font-size:13.5px}
+  .quote{text-align:center;color:var(--pitch);font-weight:700;font-size:16px;padding:6px 0 16px}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="head">
+    <div class="star">⭐</div>
+    <h1>FUTURE STAR</h1>
+    <div class="tag">Football Talent Prediction</div>
+    <div class="badges">
+      <span class="badge">Saudi Digital Academy × Le Wagon</span>
+      <span class="badge">Riyadh</span>
+      <span class="badge gold">Vision 2030</span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="sec">
+      <h2><span class="ic">🌍</span> Project Overview</h2>
+      <div class="card">
+        <p>Scouting talent often relies on subjective judgment and limited exposure. <b>Future Star</b> introduces an objective, data-driven way to assess youth players — analyzing detailed match statistics, from goals and assists to defensive and progressive actions, to generate a <b>Future Star probability score</b> that helps clubs and academies spot hidden talent early.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="ic">⚙️</span> Core Concept</h2>
+      <div class="metrics">
+        <div class="metric"><span class="d"></span>Goals &amp; Assists per 90</div>
+        <div class="metric"><span class="d"></span>Expected Goals (xG) &amp; Assists (xA)</div>
+        <div class="metric"><span class="d"></span>Defensive actions, blocks, clearances</div>
+        <div class="metric"><span class="d"></span>Progressive passes &amp; accuracy</div>
+        <div class="metric"><span class="d"></span>Position-fair (GK · DF · MF · FW)</div>
+        <div class="metric"><span class="d"></span>Interpretable probability score</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="ic">🧠</span> Methodology</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><b>Data Cleaning &amp; Preparation</b><span>Transform raw match data into comparable per-90 features.</span></div></div>
+        <div class="step"><span class="n">2</span><div><b>Feature Engineering</b><span>Derive advanced metrics that better represent player performance.</span></div></div>
+        <div class="step"><span class="n">3</span><div><b>Modeling</b><span>Train &amp; optimize an XGBoost classifier with SMOTE + OneHot Encoding.</span></div></div>
+        <div class="step"><span class="n">4</span><div><b>Evaluation</b><span>Assess model accuracy and interpretability.</span></div></div>
+        <div class="step"><span class="n">5</span><div><b>Deployment</b><span>FastAPI service containerized with Docker, hosted on Google Cloud Run.</span></div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="ic">🧰</span> Tools &amp; Technologies</h2>
+      <div class="tools">
+        <span class="tool">Python</span>
+        <span class="tool">pandas</span>
+        <span class="tool">scikit-learn</span>
+        <span class="tool alt">XGBoost</span>
+        <span class="tool">SMOTE</span>
+        <span class="tool">OneHot Encoding</span>
+        <span class="tool alt">FastAPI</span>
+        <span class="tool">Docker</span>
+        <span class="tool alt">Google Cloud Run</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="ic">🎯</span> Real-World Impact</h2>
+      <div class="impact">
+        <div class="imp"><div class="e">⚖️</div><p>Reduces human bias in early talent evaluation</p></div>
+        <div class="imp"><div class="e">📊</div><p>Transparent, data-based player assessments</p></div>
+        <div class="imp"><div class="e">🚀</div><p>Supports youth development aligned with Vision 2030</p></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="quote">⚽ Spotting tomorrow's stars, today.</div>
+
+  <div class="foot">
+    <b>Future Star</b> — Saudi Digital Academy Bootcamp in partnership with Le Wagon, Riyadh
+    <br><a class="git" href="https://github.com/iNx998/Future_Stars">⭐ View on GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
